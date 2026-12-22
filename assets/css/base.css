@@ -1,0 +1,32 @@
+/* Shared by both pages: brand colours, fonts, the big sign, the kiln. */
+@font-face{font-family:"Bagel Fat One";src:url(../fonts/BagelFatOne-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Familjen Grotesk";src:url(../fonts/FamiljenGrotesk-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Familjen Grotesk";src:url(../fonts/FamiljenGrotesk-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Familjen Grotesk";src:url(../fonts/FamiljenGrotesk-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --blue:#85b3d4; --maroon:#602827; --cream:#ebdac8; --shade:#d5bfa9; --maroon-deep:#3e1817;
+  --display:"Bagel Fat One","Arial Rounded MT Bold",system-ui,sans-serif;
+  --text:"Familjen Grotesk",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--maroon);font:17px/1.55 var(--text);overflow-x:clip}
+p{margin:0;max-width:60ch;text-wrap:pretty}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:3px}
+.wrap{padding-inline:max(20px,calc((100vw - 1240px)/2))}
+#lang span{opacity:.75;font-weight:600}
+#lang span.on{opacity:1;font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+#top{position:relative;overflow:hidden;padding-top:96px;background:linear-gradient(var(--blue) calc(100% - 46px),var(--cream) 0)}
+#sign,#pots{display:block;width:100%;height:auto;overflow:visible}
+#sign{margin-bottom:clamp(20px,3vw,44px)}
+.poke{transform-box:fill-box;transform-origin:50% 60%;cursor:pointer}
+.pot{transform-origin:50% 100%}
+@keyframes squash{0%{transform:none}25%{transform:scale(1.13,.84)}55%{transform:scale(.93,1.09)}78%{transform:scale(1.03,.97)}100%{transform:none}}
+.squash{animation:squash .55s ease-out}
+.intro>div{display:grid;gap:20px;justify-items:start}
+#studio{background:var(--maroon);color:var(--cream);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+#studio>div{padding-block:clamp(64px,9vw,128px);display:grid;gap:20px}
+#kiln{width:100%;height:clamp(420px,50vw,660px);align-self:end}
+#fired{transform-box:fill-box;transform-origin:50% 100%}
+.say-it{font:400 24px/1.2 var(--display);color:var(--blue)}.say-it:empty{display:none} /* Italians already read it right */
+#result{font:400 24px/1.2 var(--display);min-height:2.4em}
